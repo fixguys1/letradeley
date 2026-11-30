@@ -1,7 +1,7 @@
 /* Estadísticas sin cookies de letradeley.es (GoatCounter, D-027, 26/11/2026).
    Además de las visitas (las cuenta count.js), cuenta unas pocas acciones, siempre en cifras de conjunto:
    - test empezado y test terminado en los tests gratis (aviso «ldl:sesion» del motor);
-   - clics en «Avísame cuando salga», «Comprar», Telegram e Instagram.
+   - clics en «Avísame cuando salga», «Comprar», Telegram, Instagram y en los enlaces de correo.
    No usa cookies ni guarda nada en el dispositivo. count.js no cuenta nada en local (localhost o file://), así que las
    pruebas con Playwright no ensucian los datos. */
 (function () {
@@ -32,7 +32,8 @@
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var h = a.href || "";
-    var tipo = /gumroad\.com\/subscribe/.test(h) ? "avisame"
+    var tipo = /gumroad\.com\/subscribe|\/avisame\/?(#.*)?$/.test(h) ? "avisame"
+      : /^mailto:/.test(h) ? "correo"
       : /gumroad\.com\/l\//.test(h) ? "comprar"
       : /(^|\/\/)t\.me\//.test(h) ? "telegram"
       : /instagram\.com\//.test(h) ? "instagram" : null;

@@ -181,6 +181,8 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 /* 404 */
 .error h1 { margin-bottom: 12px; }
 .sello-error { margin: 0 auto 20px; width: 64px; height: 64px; border-radius: 16px; background: var(--logo-bg); color: var(--logo-fg); display: grid; place-items: center; font: 700 38px/1 var(--serif); }
+/* El § es un dibujo (marca.py), no una letra: mismo tamaño y centrado en todos los dispositivos (30/11/2026) */
+.logo svg, .sello-error svg { display: block; height: 52%; width: auto; fill: currentColor; }
 
 /* Legal */
 .legal-texto h1 { font-size: clamp(32px, 4.2vw, 42px); }
