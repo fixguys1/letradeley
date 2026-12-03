@@ -42,7 +42,7 @@
   <article class="pack">
     <h3>Por correo</h3>
     <p class="ed">Un solo correo</p>
-    <p>Te escribiremos una sola vez, el día que abra la tienda. Primero te llegará un correo para confirmar tu dirección.</p>
+    <p>Te escribiremos una sola vez, el día que abra la tienda. No hace falta nada más.</p>
     <form class="espera" action="https://9109fbaa.sibforms.com/serve/MUIFANAjz14UprOJjw1JFgiUrdKiSSOZAWFAL_LWFOGkZ4JELdWk06mog4W1WPwoI9D4S_Ze_v46HwvwNSBLrzktK_0ATUUDSF2K3J6FuKY7CcAo06H-kB8uRMQ4mi3ouAl3OFqecsg_csvtxKVQvOcWPPX3VfeiEsQMEm5ooPnq5KVMXV21045SWaRYsaYJKfwuUm02gdY2bDs2SQ==" method="post" novalidate>
       <label for="espera-correo">Tu correo electrónico</label>
       <input id="espera-correo" name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="nombre@correo.com">
@@ -63,8 +63,9 @@
 <p class="peq" style="margin-top:24px">¿Dudas? Escríbenos a contacto@letradeley.es. Más información en <a href="../privacidad/#lista-espera">Privacidad</a>. Mientras tanto, <a href="../test-constitucion-espanola/">haz gratis el test de la Constitución</a>.</p>
 </div></section>
 <script>
-/* Lista de espera (D-026): el correo va al formulario de Brevo, que manda el correo de doble confirmación en español.
-   Comprobamos aquí el correo y la casilla, porque Brevo acepta cualquier texto sin avisar. */
+/* Lista de espera (D-026): el correo va al formulario de Brevo, que lo apunta en la lista de espera sin pedir
+   confirmación (el propietario quitó la doble confirmación el 03/12/2026). Comprobamos aquí el correo y la casilla,
+   porque Brevo acepta cualquier texto sin avisar. Si va bien, se pasa a la página «¡Listo!» (avisame/gracias/). */
 (function () {
   var f = document.querySelector("form.espera");
   if (!f || !f.action) return;
@@ -87,9 +88,9 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.success) throw new Error("respuesta");
-        f.innerHTML = '<p class="espera-ok"><b>¡Casi está!</b> Te hemos enviado un correo a ' + esc(correo) +
-          '. Pulsa «Confirmar mi correo» y quedarás apuntado. Si no lo ves, mira en «Spam» o «Promociones».</p>';
-        contar("avisame-correo/enviado");
+        contar("avisame-correo/apuntado");
+        f.innerHTML = '<p class="espera-ok"><b>¡Listo!</b> Te escribiremos a ' + esc(correo) + ' el día que abra la tienda.</p>';
+        setTimeout(function () { location.href = "gracias/"; }, 600);
       })
       .catch(function () {
         boton.disabled = false;
