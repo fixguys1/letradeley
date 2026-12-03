@@ -252,3 +252,15 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Formulario de la lista de espera (página /avisame/, Brevo; 03/12/2026) */
+.espera { display: grid; gap: 10px; margin-top: auto; }
+.espera > label[for] { font-weight: 700; font-size: 15px; color: var(--ink); }
+.espera input[type=email] { min-height: 48px; padding: 10px 14px; border-radius: var(--radius-btn); border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 17px; width: 100%; box-sizing: border-box; }
+.espera input[type=email]:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+.espera-acepto { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.espera-acepto input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--primary); }
+.espera-trampa { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.espera .btn { width: 100%; }
+.espera-estado { min-height: 1.3em; margin: 0; font-size: 14px; color: var(--muted); }
+.espera-ok { margin: 0; padding: 14px 16px; border-radius: var(--radius-btn); background: var(--ok-bg); color: var(--ok-text); font-size: 15px; line-height: 1.5; }
