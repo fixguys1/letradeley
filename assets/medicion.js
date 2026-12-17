@@ -34,7 +34,7 @@
     var h = a.href || "";
     var tipo = /gumroad\.com\/subscribe|\/avisame\/?(#.*)?$/.test(h) ? "avisame"
       : /^mailto:/.test(h) ? "correo"
-      : /gumroad\.com\/l\//.test(h) ? "comprar"
+      : /gumroad\.com\/l\/|buy\.stripe\.com\//.test(h) ? "comprar"
       : /(^|\/\/)t\.me\//.test(h) ? "telegram"
       : /instagram\.com\//.test(h) ? "instagram" : null;
     if (tipo) contar(tipo + "/" + pagina, tipo + " · " + pagina);
