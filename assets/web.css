@@ -79,12 +79,11 @@ img { max-width: 100%; height: auto; display: block; }
 .enlace-sec { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--primary); }
 
 /* Héroe */
-.heroe { padding: 64px 0 80px; }
+.heroe { padding: 104px 0 80px; }
 .heroe-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: center; }
 .sellos { margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 10px 28px; color: var(--muted); font-size: 15px; }
 .antetitulo { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 14px; }
 h1 { font: 700 clamp(34px, 5.2vw, 54px)/1.08 var(--serif); color: var(--ink); margin: 0 0 20px; letter-spacing: -.02em; }
-.subrayado { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--accent) 34%, transparent) 60%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .entradilla { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0; max-width: 34em; }
 
 /* Pregunta de muestra: la prueba del producto */
@@ -109,7 +108,7 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 /* Bloque oscuro de marca */
 .franja { background: var(--marca-bg); color: var(--marca-text); padding: 56px 0; }
 .franja h2 { font: 700 22px/1.25 var(--serif); margin: 0 0 8px; color: var(--marca-text); }
-.franja h2::before { content: "§"; content: "§" / ""; display: block; margin-bottom: 10px; color: var(--marca-accent); font: 700 24px/1 var(--serif); }
+.franja h2::before { content: "§"; content: "§" / ""; display: block; margin-bottom: 6px; color: var(--marca-accent); font: 700 64px/1 var(--serif); }
 .franja p { margin: 0; color: var(--marca-muted); }
 .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 
@@ -121,7 +120,7 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 .nota { color: var(--muted); font-size: 15px; margin: 24px 0 0; }
 
 /* Qué te llevas */
-.incluye { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: 72px; align-items: center; }
+.incluye { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 72px; align-items: center; }
 .captura { order: -1; margin: 0; }
 .captura picture { display: block; border-radius: 24px; overflow: hidden; border: 6px solid var(--marca-bg); background: var(--surface); box-shadow: var(--shadow); }
 .entrega { padding: 22px 0 0; margin-top: 22px; border-top: 1px solid var(--line); }
@@ -152,16 +151,91 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 .dos-col { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: start; }
 .dudas-cab .nota { margin-top: 12px; }
 
-/* Tests gratis por ley */
-.lista-tests { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 12px; }
-.lista-tests a { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink);
-  transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease); }
-.lista-tests a:hover { border-color: var(--primary); }
-.lt-texto { display: grid; gap: 2px; }
-.lt-nombre { font-weight: 700; line-height: 1.35; }
-.lt-n { color: var(--muted); font-size: 14px; }
-.lt-flecha { flex: none; margin-left: auto; width: 22px; height: 22px; color: var(--primary); transition: transform var(--t) var(--ease); }
-.lista-tests a:hover .lt-flecha { transform: translateX(3px); }
+/* Web 2.0 (D-030) · El color de cada ley. letradeley.py pone en «style» las variables --ley-* (marca.COLORES_LEY);
+   «.ley» elige el tono: en claro, fondo pálido y texto del color de la ley; en oscuro, fondo de color y acento. */
+.ley { --lf: var(--ley-fondo); --ls: var(--ley-suave); --lc: var(--ley-color); --lt: var(--ley-tinta); --lsobre: #f7f6f2; --lpest: var(--ley-color); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ley { --lf: var(--ley-fondo-osc); --ls: var(--ley-suave-osc); --lc: var(--ley-color-osc); --lt: #f7f6f2; --lsobre: var(--ley-fondo-osc); --lpest: var(--ley-suave-osc); }
+}
+:root[data-theme="dark"] .ley { --lf: var(--ley-fondo-osc); --ls: var(--ley-suave-osc); --lc: var(--ley-color-osc); --lt: #f7f6f2; --lsobre: var(--ley-fondo-osc); --lpest: var(--ley-suave-osc); }
+
+/* Héroe: la pregunta real, con la pestaña de su ley y el número del artículo detrás, en grande */
+.muestra { position: relative; isolation: isolate; }
+.m-fondo { position: absolute; z-index: -1; right: -20px; top: -.84em; font: 700 150px/1 var(--serif); letter-spacing: -.04em; color: var(--ls); pointer-events: none; user-select: none; }
+.hoja { position: relative; }
+.m-meta { justify-content: flex-end; }
+.m-pestana { position: absolute; left: 22px; bottom: 100%; padding: 7px 14px 6px; border-radius: 10px 10px 0 0; background: var(--lc); color: var(--lsobre); font: 700 14px/1.2 var(--sans); white-space: nowrap; }
+
+/* Elige tu ley: los tests gratis como los separadores de un código, cada uno con la pestaña de su color */
+.tests { padding-top: 24px; }
+.separadores { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 16px; }
+.sep { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 176px; padding: 20px 16px 14px; background: var(--lf); border-radius: 14px; text-decoration: none; color: var(--lt);
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+.sep::before { content: ""; position: absolute; bottom: calc(100% - 1px); left: calc(14px + var(--p, 0) * 21%); width: 26%; height: 15px; border-radius: 8px 8px 0 0; background: var(--lpest); transition: height var(--t) var(--ease); }
+/* La Constitución, la primera y la más grande: ocupa dos columnas y dos filas (así las otras doce cuadran) */
+.separadores li:first-child { grid-column: span 2; grid-row: span 2; }
+.separadores li:first-child .sep { padding: 28px 24px 20px; }
+.separadores li:first-child .sep::before { width: 13%; left: 24px; }
+.separadores li:first-child .sep-num { font-size: clamp(64px, 9vw, 120px); }
+.separadores li:first-child .sep-nombre { font: 700 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); }
+.separadores li:first-child .sep-n { font-size: 16px; font-weight: 700; }
+.sep:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.sep:hover::before { height: 20px; }
+.sep-num { font: 700 clamp(28px, 3.3vw, 38px)/1 var(--serif); letter-spacing: -.02em; color: var(--lc); font-variant-numeric: lining-nums; }
+.sep-num small { display: block; margin-bottom: 6px; font: 700 13px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--lt); }
+.sep-nombre { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.sep-n { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+.lt-flecha { flex: none; width: 20px; height: 20px; color: var(--lc); transition: transform var(--t) var(--ease); }
+.sep:hover .lt-flecha { transform: translateX(3px); }
+
+/* Pack: cada ley con su color y, sobre el precio, el canto del código con sus separadores */
+.leyes li.ley { background: var(--lf); color: var(--lc); }
+.canto { display: flex; align-items: flex-end; gap: 3px; margin-top: auto; padding-top: 18px; }
+.canto i { flex: 1; max-width: 40px; height: 12px; border-radius: 4px 4px 0 0; background: var(--lpest); }
+.canto i:nth-child(3n+1) { height: 16px; }
+.canto + .fila { margin-top: 0; }
+
+/* Web 2.0 «con personas» (D-030, elegida por el propietario el 17/12/2026): con <body class="propuesta-b">. Ilustraciones del Estudio de vídeo
+   (personajes propios, SVG en línea): toman el color con --pj-color, --pj-acento, --pj-tinta y --pj-papel. */
+.persona { display: block; height: auto; }
+.propuesta-b .m-fondo { display: none; }
+.propuesta-b .heroe { padding-top: 40px; }
+@media (min-width: 901px) { .propuesta-b .heroe-rejilla { align-items: end; } .propuesta-b .heroe-texto { align-self: center; } }
+.persona-heroe { width: 300px; margin: 0 8px -2px auto; --pj-color: var(--lc); --pj-acento: #f0a04b; --pj-tinta: #1b2440; }
+.propuesta-b .m-pestana { bottom: auto; top: -32px; }
+.propuesta-b .hoja { margin-top: 0; }
+.propuesta-b .tres { grid-template-columns: repeat(3, minmax(0, 1fr)) 250px; align-items: start; }
+.propuesta-b .franja { padding-bottom: 0; overflow: hidden; }
+.propuesta-b .franja .tres > div { padding-bottom: 56px; }
+/* Sobre el bloque oscuro: la toga en un azul más claro que el fondo, el estrado en el acento y los detalles en papel */
+.persona-franja { width: 250px; align-self: end; margin-top: -20px; --pj-color: #f0a04b; --pj-acento: #f7f6f2; --pj-tinta: #7386c6; }
+.packs-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.persona-packs { flex: none; width: 250px; margin-bottom: -33px; --pj-color: #1d3a7a; --pj-acento: #f0a04b; --pj-tinta: #1b2440; }
+.persona-404 { width: 120px; margin: 0 auto 8px; --pj-acento: #b4540c; --pj-color: #f0a04b; --pj-tinta: #1b2440; }
+.propuesta-b .error .sello-error { display: none; }
+.estrecho .packs-cab .persona-packs { width: 190px; margin-bottom: -25px; }
+.estrecho .packs-cab + .packs { margin-top: 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .persona-404 { --pj-acento: #f0a04b; --pj-color: #8fb0ff; --pj-tinta: #46558c; }
+  :root:not([data-theme="light"]) .persona-heroe { --pj-color: var(--ley-color); --pj-tinta: #0e1320; }
+  :root:not([data-theme="light"]) .persona-packs { --pj-color: #8fb0ff; --pj-tinta: #46558c; --pj-papel: #e8ecf6; }
+}
+@media (max-width: 900px) {
+  .propuesta-b .tres { grid-template-columns: 1fr; }
+  .propuesta-b .franja .tres > div { padding-bottom: 0; }
+  .persona-franja { width: 210px; margin: 0 0 0 auto; }
+  .persona-heroe { width: 230px; }
+  .propuesta-b .muestra { margin-top: 28px; }
+  .persona-packs { width: 180px; }
+}
+@media (max-width: 480px) {
+  .packs-cab { flex-direction: column; align-items: stretch; gap: 8px; }
+  .persona-packs { width: 190px; margin: 0 0 -27px auto; }
+}
+
+/* Iconos de apoyo (Phosphor, MIT), en línea */
+.ico { flex: none; width: 24px; height: 24px; fill: var(--accent); }
+.entrega h3 { display: flex; align-items: center; gap: 10px; }
 
 /* Dudas */
 .dudas details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; transition: border-color var(--t) var(--ease); }
@@ -207,18 +281,21 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 /* Tableta */
 @media (max-width: 900px) {
   .heroe { padding: 32px 0 56px; }
+  .m-fondo { font-size: 104px; right: 0; }
+  .separadores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .separadores li:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .separadores li:first-child .sep { min-height: 0; }
   .heroe-rejilla { display: flex; flex-direction: column; align-items: stretch; }
   .heroe-texto { display: contents; }
-  .muestra { order: 1; margin-top: 32px; }
+  .muestra { order: 1; margin-top: 96px; }
   .sellos { order: 2; }
   .dos-col { grid-template-columns: minmax(0, 1fr); }
-  .lista-tests { margin-top: 24px; }
   .dudas-lista { margin-top: 20px; }
   .tres { grid-template-columns: 1fr; gap: 32px; }
   .seccion { padding: 64px 0; }
   .incluye { display: flex; flex-direction: column; align-items: stretch; }
   .incluye-texto { display: contents; }
-  .captura { order: 1; margin: 28px auto 8px; width: min(100%, 300px); }
+  .captura { order: 1; margin: 28px auto 8px; width: min(100%, 340px); }
   .incluye-lista { order: 2; }
   .pie-rejilla { grid-template-columns: minmax(0, 1fr); grid-template-areas: "marca" "legal" "letra"; gap: 12px; }
 }
@@ -232,6 +309,12 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
   .heroe-botones { justify-content: center; }
   .sellos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 28px; }
   .hoja { padding: 16px; }
+  .m-pestana { left: 16px; }
+  .separadores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 12px; margin-top: 40px; }
+  .sep { min-height: 164px; padding: 18px 14px 12px; }
+  .tests { padding-top: 8px; }
+  .sep .lt-flecha { display: none; }
+  .separadores li:first-child .lt-flecha { display: block; }
   .m-opciones { grid-template-columns: minmax(0, 1fr); }
   .m-explica { padding: 12px 14px; }
   .franja { padding: 48px 0; }
