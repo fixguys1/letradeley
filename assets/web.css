@@ -237,7 +237,7 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 }
 @media (max-width: 480px) {
   .packs-cab { flex-direction: column; align-items: stretch; gap: 8px; }
-  .persona-packs { width: 190px; margin: 0 0 -27px auto; }
+  .persona-packs { width: 140px; margin: 0 0 -20px auto; }
 }
 
 /* Iconos de apoyo (Phosphor, MIT), en línea */
@@ -316,6 +316,9 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
   .heroe-botones { justify-content: center; }
   .sellos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 28px; }
   .hoja { padding: 16px; }
+  /* La pregunta de muestra, más corta en el móvil: sin la cita literal y con la explicación en 4 líneas (20/12/2026) */
+  .muestra blockquote { display: none; }
+  .m-explica > p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .m-pestana { left: 16px; }
   .separadores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 12px; margin-top: 40px; }
   .sep { min-height: 164px; padding: 18px 14px 12px; }

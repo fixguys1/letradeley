@@ -40,10 +40,25 @@
     if (tipo) contar(tipo + "/" + pagina, tipo + " · " + pagina);
   }, true);
 
-  // Tests gratis: empezados y terminados
+  // Anuncios (CEO y Analista, 20/12/2026): si se llega con utm_campaign, un evento «anuncio/<utm_content>» y, en los
+  // tests, una copia de «empezado» y «terminado» con la campaña y el anuncio. Solo se lee la dirección de esta visita:
+  // no se guarda nada en el dispositivo, así que si se cambia de página la campaña ya no viaja.
+  function limpio(v) { return String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); }
+  var campana = "", anuncio = "";
+  try {
+    var q = new URLSearchParams(location.search);
+    campana = limpio(q.get("utm_campaign"));
+    anuncio = limpio(q.get("utm_content")) || "sin-anuncio";
+  } catch (e) {}
+  if (campana) contar("anuncio/" + anuncio, "Anuncio " + anuncio + " · " + campana + " · " + pagina);
+
+  // Tests gratis: empezados y terminados (los de siempre, sin cambios, más su copia con la campaña si la hay)
   document.addEventListener("ldl:sesion", function (e) {
     var d = e.detail || {};
-    if (d.fase === "inicio") contar("test-empezado/" + pagina, "Test empezado · " + pagina);
-    if (d.fase === "fin") contar("test-terminado/" + pagina, "Test terminado · " + pagina);
+    var fase = d.fase === "inicio" ? "empezado" : d.fase === "fin" ? "terminado" : "";
+    if (!fase) return;
+    contar("test-" + fase + "/" + pagina, "Test " + fase + " · " + pagina);
+    if (campana) contar("test-" + fase + "/" + campana + "/" + anuncio + "/" + pagina,
+                        "Test " + fase + " · " + campana + " · " + anuncio + " · " + pagina);
   });
 })();
