@@ -65,6 +65,13 @@ img { max-width: 100%; height: auto; display: block; }
 .cab nav a:hover { background: var(--surface-2); color: var(--ink); }
 .cab nav a.nav-accion { color: var(--primary); }
 
+/* Precio de lanzamiento (D-030, 20/12/2026): una línea bajo la cabecera, solo en la portada y hasta la fecha de config.json */
+.lanzamiento { max-width: 1080px; margin: 12px auto 0; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px;
+  font-size: 15px; line-height: 1.45; color: var(--text); background: var(--surface-2); border-radius: 12px; }
+.lanzamiento b { color: var(--ink); }
+.lanzamiento a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 1112px) { .lanzamiento { margin: 12px 16px 0; } }
+
 /* Botones */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: var(--radius-btn);
   background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: 17px; line-height: 1.25; text-decoration: none; border: 0; text-align: center;
