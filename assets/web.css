@@ -201,6 +201,8 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 .canto i { flex: 1; max-width: 40px; height: 12px; border-radius: 4px 4px 0 0; background: var(--lpest); }
 .canto i:nth-child(3n+1) { height: 16px; }
 .canto + .fila { margin-top: 0; }
+.pago-unico { margin: 14px 0 6px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.pago-unico b { color: var(--ink); }
 
 /* Web 2.0 «con personas» (D-030, elegida por el propietario el 17/12/2026): con <body class="propuesta-b">. Ilustraciones del Estudio de vídeo
    (personajes propios, SVG en línea): toman el color con --pj-color, --pj-acento, --pj-tinta y --pj-papel. */
