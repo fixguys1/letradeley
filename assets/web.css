@@ -251,6 +251,26 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
 .examen-enlace .lt-flecha { color: var(--primary); }
 @media (max-width: 480px) { .examen-enlace { padding: 14px 16px; gap: 12px; } .examen-sello { font-size: 26px; } }
 
+/* Página de la convocatoria 2026 (21/12/2026): tablas, datos con su referencia del BOE y temario plegable */
+.convocatoria h1 { font-size: clamp(30px, 4.4vw, 44px); }
+.convocatoria .titulo-seccion { margin-top: 56px; font-size: clamp(26px, 3.2vw, 32px); }
+.tabla-env { overflow-x: auto; margin: 12px 0 0; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tabla thead th { font-size: 14px; color: var(--muted); }
+.tabla tbody th { color: var(--ink); font-weight: 700; }
+.ref { color: var(--muted); font-size: 14px; }
+.refs { margin: 8px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 14px; }
+.datos { padding-left: 1.2em; }
+.datos li { margin: 8px 0; overflow-wrap: anywhere; }
+.convocatoria p, .refs li { overflow-wrap: anywhere; }
+.convocatoria details { margin-top: 10px; }
+.convocatoria details > :not(summary) { padding: 0 16px; }
+.convocatoria h4 { margin: 14px 0 6px; font-size: 16px; color: var(--ink); }
+.convocatoria ol { padding-left: 1.6em; }
+.convocatoria ol li { margin: 6px 0; }
+@media (max-width: 480px) { .tabla { font-size: 15px; } .tabla th, .tabla td { padding: 8px 5px; } }
+
 /* Iconos de apoyo (Phosphor, MIT), en línea */
 .ico { flex: none; width: 24px; height: 24px; fill: var(--accent); }
 .entrega h3 { display: flex; align-items: center; gap: 10px; }
