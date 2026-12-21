@@ -242,6 +242,15 @@ blockquote footer { margin-top: 6px; font: 700 13px/1.4 var(--sans); font-style:
   .persona-packs { width: 140px; margin: 0 0 -20px auto; }
 }
 
+/* Enlace al examen de Auxiliar 2025 resuelto, bajo los tests por ley (21/12/2026) */
+.examen-enlace { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding: 18px 20px; border-radius: var(--radius); background: var(--surface);
+  border: 1.5px solid var(--line); color: var(--text); text-decoration: none; line-height: 1.45; transition: border-color var(--t) var(--ease); }
+.examen-enlace:hover { border-color: var(--primary); }
+.examen-enlace b { color: var(--ink); }
+.examen-sello { flex: none; font: 700 34px/1 var(--serif); color: var(--accent); }
+.examen-enlace .lt-flecha { color: var(--primary); }
+@media (max-width: 480px) { .examen-enlace { padding: 14px 16px; gap: 12px; } .examen-sello { font-size: 26px; } }
+
 /* Iconos de apoyo (Phosphor, MIT), en línea */
 .ico { flex: none; width: 24px; height: 24px; fill: var(--accent); }
 .entrega h3 { display: flex; align-items: center; gap: 10px; }

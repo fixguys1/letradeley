@@ -622,7 +622,8 @@ body {
     // Llegada desde un anuncio (utm_campaign): las primeras, unas preguntas fáciles y cortas elegidas por la web (CEO, 21/12)
     var entrada = /[?&]utm_campaign=/.test(location.search) && CFG.entrada ? CFG.entrada.map(function (id) { return POR_ID[id]; }).filter(Boolean) : [];
     var cont = (/[?&]utm_content=([^&#]*)/.exec(location.search) || [])[1] || "", g = CFG.gancho;
-    var video = entrada.length && g && g.contenidos.indexOf(decodeURIComponent(cont).toLowerCase()) >= 0 ? POR_ID[g.id] : null;
+    var idVideo = g && g.por_contenido ? g.por_contenido[decodeURIComponent(cont).toLowerCase()] : null;
+    var video = entrada.length && idVideo ? POR_ID[idVideo] || null : null;
     if (video) {
       entrada = [video].concat(entrada.filter(function (p) { return p !== video; }));
       var resto0 = barajar(B.preguntas.filter(function (p) { return entrada.indexOf(p) < 0; })).slice(0, Math.max(0, cuantas - entrada.length));
