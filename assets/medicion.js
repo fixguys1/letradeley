@@ -38,6 +38,8 @@
       : /(^|\/\/)t\.me\//.test(h) ? "telegram"
       : /instagram\.com\//.test(h) ? "instagram" : null;
     if (tipo) contar(tipo + "/" + pagina, tipo + " · " + pagina);
+    // «Comprar» por anuncio (Director, 24/12/2026): copia con la campaña y el anuncio, si se llegó desde uno
+    if (tipo === "comprar" && campana) contar("comprar/" + campana + "/" + anuncio + "/" + pagina, "Comprar · " + campana + " · " + anuncio + " · " + pagina);
   }, true);
 
   // Anuncios (CEO y Analista, 20/12/2026): si se llega con utm_campaign, un evento «anuncio/<utm_content>» y, en los
@@ -57,6 +59,12 @@
     var d = e.detail || {};
     var fase = d.fase === "inicio" ? "empezado" : d.fase === "fin" ? "terminado" : "";
     if (!fase) return;
+    // La tanda extra de 20 preguntas del pack se cuenta aparte, para no mezclarla con los tests gratis
+    if (d.extra) {
+      contar("pack20-" + fase + "/" + pagina, "Tanda del pack " + fase + " · " + pagina);
+      if (campana) contar("pack20-" + fase + "/" + campana + "/" + anuncio + "/" + pagina, "Tanda del pack " + fase + " · " + campana + " · " + anuncio);
+      return;
+    }
     contar("test-" + fase + "/" + pagina, "Test " + fase + " · " + pagina);
     if (campana) contar("test-" + fase + "/" + campana + "/" + anuncio + "/" + pagina,
                         "Test " + fase + " · " + campana + " · " + anuncio + " · " + pagina);
